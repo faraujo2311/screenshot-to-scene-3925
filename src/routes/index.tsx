@@ -1,23 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { Gamepad2, DoorOpen, Play, ArrowRight, UserRound, ShieldCheck, Sparkles, Pencil, Zap, Clapperboard, Crown } from 'lucide-react';
+import { useState } from 'react';
+import { Frame, Brand, AvatarPicker, CardTile } from '../components/game/shared';
+import { useGame } from '../features/game/context';
+import { brand } from '../config/brand';
+import mascots from '../assets/rabiscae-turma.png.asset.json';
+export const Route=createFileRoute('/')({ head:()=>({meta:[{title:'Rabiscaê! — A resenha começa com um rabisco'},{name:'description',content:'Desenhe, adivinhe, sabote e reviva os melhores momentos com sua turma. Experimente o protótipo gratuito do Rabiscaê!'},{property:'og:title',content:'Rabiscaê! — Desenhe. Adivinhe. Sabote. Reviva.'},{property:'og:description',content:'Um jogo de desenho, cartas e muita resenha com os amigos.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Home});
+function Home(){const {state,dispatch}=useGame();const navigate=useNavigate();const [error,setError]=useState('');function go(to:'/configurar'|'/entrar'){if(state.nickname.trim().length<2){setError('Escolha um apelido com pelo menos 2 letras.');return;}setError('');navigate({to});}return <Frame><section className="home-content"><div className="home-art"><div className="intro-badge"><Sparkles size={14}/> SUA TURMA. UM QUADRO. MUITA RESENHA.</div><div className="big-logo"><Crown className="logo-crown"/><Brand large/></div><p className="hero-slogan">{brand.slogan}</p><div className="mascot-scene"><img src={mascots.url} alt="A turma do Rabiscaê: raposa, gatinho, panda e sapo prontos para desenhar" width={1536} height={1024} fetchPriority="high"/><span className="floating-note note-one">Vale tudo.<br/><b>Menos saber desenhar.</b> <Pencil size={18}/></span><span className="floating-star star-one">✦</span><span className="floating-star star-two">✧</span></div><div className="resenha-note"><span>✦</span><p>O desenho acaba.<br/><strong>A resenha continua.</strong></p><span>✦</span></div></div><section className="entry-card panel"><div className="card-top"><span className="hand-wave">👋</span><span className="mini-tag">BORA JOGAR?</span></div><h1>A próxima resenha<br/>começa aqui.</h1><p className="entry-subtitle">Chame a turma. O talento é opcional.</p><label htmlFor="nickname">Como a turma vai te chamar?</label><div className={`input-wrap ${error?'has-error':''}`}><UserRound size={20}/><input id="nickname" autoComplete="nickname" placeholder="Seu apelido..." maxLength={20} value={state.nickname} onChange={e=>{dispatch({type:'IDENTITY',data:{nickname:e.target.value}});setError('');}}/></div>{error&&<p className="error-text" role="alert">{error}</p>}<AvatarPicker/><button className="button button-yellow" onClick={()=>go('/configurar')}><Gamepad2 size={22}/> Criar uma sala <ArrowRight size={18}/></button><button className="button button-purple" onClick={()=>go('/entrar')}><DoorOpen size={22}/> Entrar em uma sala <ArrowRight size={18}/></button><div className="or-divider"><span/> ou conheça o jogo <span/></div><button className="button button-outline" onClick={()=>{dispatch({type:'ROOM',data:true});navigate({to:'/lobby'});}}><Play size={19}/> Experimentar demonstração</button><p className="no-signup"><ShieldCheck size={16}/> Não precisa de cadastro para jogar!</p><div className="entry-bottom"><Link to="/conta">Já tenho uma conta <ArrowRight size={13}/></Link><Link to="/cadastro">Criar conta <span>(opcional)</span></Link></div></section></section><section className="home-features"><CardTile icon={<Pencil/>} title="Solte o rabisco" description="Não precisa desenhar bem. Só se divertir." tone="purple"/><CardTile icon={<Zap/>} title="Espalhe um pouco de caos" description="Cartas, poderes e reviravoltas na partida." tone="pink"/><CardTile icon={<Clapperboard/>} title="Reviva os melhores momentos" description="Aquela jogada merece uma reprise." tone="yellow"/></section><div className="home-bottom"><span>DE 3 A 12 AMIGOS</span><i/> <span>SALAS PRIVADAS</span><i/> <span>DESKTOP, TABLET E CELULAR</span><Link to="/como-jogar">Conheça as regras <ArrowRight size={14}/></Link></div></Frame>;}
