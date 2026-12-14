@@ -11,10 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArenaRouteImport } from './routes/arena'
+import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as ComoJogarRouteImport } from './routes/como-jogar'
 import { Route as ConfigurarRouteImport } from './routes/configurar'
+import { Route as ContaRouteImport } from './routes/conta'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as LobbyRouteImport } from './routes/lobby'
+import { Route as MemoriasRouteImport } from './routes/memorias'
 import { Route as PalavraRouteImport } from './routes/palavra'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as ResultadosRouteImport } from './routes/resultados'
 import { Route as JoinCodeRouteImport } from './routes/join.$code'
 
 const IndexRoute = IndexRouteImport.update({
@@ -27,9 +34,24 @@ const ArenaRoute = ArenaRouteImport.update({
   path: '/arena',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoJogarRoute = ComoJogarRouteImport.update({
+  id: '/como-jogar',
+  path: '/como-jogar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConfigurarRoute = ConfigurarRouteImport.update({
   id: '/configurar',
   path: '/configurar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntrarRoute = EntrarRouteImport.update({
@@ -42,9 +64,29 @@ const LobbyRoute = LobbyRouteImport.update({
   path: '/lobby',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MemoriasRoute = MemoriasRouteImport.update({
+  id: '/memorias',
+  path: '/memorias',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PalavraRoute = PalavraRouteImport.update({
   id: '/palavra',
   path: '/palavra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultadosRoute = ResultadosRouteImport.update({
+  id: '/resultados',
+  path: '/resultados',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JoinCodeRoute = JoinCodeRouteImport.update({
@@ -56,29 +98,50 @@ const JoinCodeRoute = JoinCodeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/arena': typeof ArenaRoute
+  '/cadastro': typeof CadastroRoute
+  '/como-jogar': typeof ComoJogarRoute
   '/configurar': typeof ConfigurarRoute
+  '/conta': typeof ContaRoute
   '/entrar': typeof EntrarRoute
   '/lobby': typeof LobbyRoute
+  '/memorias': typeof MemoriasRoute
   '/palavra': typeof PalavraRoute
+  '/perfil': typeof PerfilRoute
+  '/recuperar': typeof RecuperarRoute
+  '/resultados': typeof ResultadosRoute
   '/join/$code': typeof JoinCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/arena': typeof ArenaRoute
+  '/cadastro': typeof CadastroRoute
+  '/como-jogar': typeof ComoJogarRoute
   '/configurar': typeof ConfigurarRoute
+  '/conta': typeof ContaRoute
   '/entrar': typeof EntrarRoute
   '/lobby': typeof LobbyRoute
+  '/memorias': typeof MemoriasRoute
   '/palavra': typeof PalavraRoute
+  '/perfil': typeof PerfilRoute
+  '/recuperar': typeof RecuperarRoute
+  '/resultados': typeof ResultadosRoute
   '/join/$code': typeof JoinCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/arena': typeof ArenaRoute
+  '/cadastro': typeof CadastroRoute
+  '/como-jogar': typeof ComoJogarRoute
   '/configurar': typeof ConfigurarRoute
+  '/conta': typeof ContaRoute
   '/entrar': typeof EntrarRoute
   '/lobby': typeof LobbyRoute
+  '/memorias': typeof MemoriasRoute
   '/palavra': typeof PalavraRoute
+  '/perfil': typeof PerfilRoute
+  '/recuperar': typeof RecuperarRoute
+  '/resultados': typeof ResultadosRoute
   '/join/$code': typeof JoinCodeRoute
 }
 export interface FileRouteTypes {
@@ -86,38 +149,66 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/arena'
+    | '/cadastro'
+    | '/como-jogar'
     | '/configurar'
+    | '/conta'
     | '/entrar'
     | '/lobby'
+    | '/memorias'
     | '/palavra'
+    | '/perfil'
+    | '/recuperar'
+    | '/resultados'
     | '/join/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/arena'
+    | '/cadastro'
+    | '/como-jogar'
     | '/configurar'
+    | '/conta'
     | '/entrar'
     | '/lobby'
+    | '/memorias'
     | '/palavra'
+    | '/perfil'
+    | '/recuperar'
+    | '/resultados'
     | '/join/$code'
   id:
     | '__root__'
     | '/'
     | '/arena'
+    | '/cadastro'
+    | '/como-jogar'
     | '/configurar'
+    | '/conta'
     | '/entrar'
     | '/lobby'
+    | '/memorias'
     | '/palavra'
+    | '/perfil'
+    | '/recuperar'
+    | '/resultados'
     | '/join/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArenaRoute: typeof ArenaRoute
+  CadastroRoute: typeof CadastroRoute
+  ComoJogarRoute: typeof ComoJogarRoute
   ConfigurarRoute: typeof ConfigurarRoute
+  ContaRoute: typeof ContaRoute
   EntrarRoute: typeof EntrarRoute
   LobbyRoute: typeof LobbyRoute
+  MemoriasRoute: typeof MemoriasRoute
   PalavraRoute: typeof PalavraRoute
+  PerfilRoute: typeof PerfilRoute
+  RecuperarRoute: typeof RecuperarRoute
+  ResultadosRoute: typeof ResultadosRoute
   JoinCodeRoute: typeof JoinCodeRoute
 }
 
@@ -137,11 +228,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArenaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-jogar': {
+      id: '/como-jogar'
+      path: '/como-jogar'
+      fullPath: '/como-jogar'
+      preLoaderRoute: typeof ComoJogarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/configurar': {
       id: '/configurar'
       path: '/configurar'
       fullPath: '/configurar'
       preLoaderRoute: typeof ConfigurarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entrar': {
@@ -158,11 +270,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LobbyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/memorias': {
+      id: '/memorias'
+      path: '/memorias'
+      fullPath: '/memorias'
+      preLoaderRoute: typeof MemoriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/palavra': {
       id: '/palavra'
       path: '/palavra'
       fullPath: '/palavra'
       preLoaderRoute: typeof PalavraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resultados': {
+      id: '/resultados'
+      path: '/resultados'
+      fullPath: '/resultados'
+      preLoaderRoute: typeof ResultadosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/join/$code': {
@@ -178,10 +318,17 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArenaRoute: ArenaRoute,
+  CadastroRoute: CadastroRoute,
+  ComoJogarRoute: ComoJogarRoute,
   ConfigurarRoute: ConfigurarRoute,
+  ContaRoute: ContaRoute,
   EntrarRoute: EntrarRoute,
   LobbyRoute: LobbyRoute,
+  MemoriasRoute: MemoriasRoute,
   PalavraRoute: PalavraRoute,
+  PerfilRoute: PerfilRoute,
+  RecuperarRoute: RecuperarRoute,
+  ResultadosRoute: ResultadosRoute,
   JoinCodeRoute: JoinCodeRoute,
 }
 export const routeTree = rootRouteImport
